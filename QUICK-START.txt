@@ -1,0 +1,75 @@
+# ⚡ QUICK REFERENCE - 1-MINUTE GUIDE
+
+## 🚀 START SYSTEM
+
+**Terminal 1: Start Backend**
+```bash
+cd D:\Am2Pm\backend
+npm run dev
+```
+Wait for: ✅ Port 5000 ready
+
+**Step 2: Start Frontend**
+- Right-click: `frontend/login.html`
+- Select: **"Open with Live Server"**
+- Waits for: ✅ Page loads at 127.0.0.1:5500
+
+## 🔓 TEST LOGIN
+
+- **Username:** `niluextra`
+- **Password:** `Nilay@2005`
+- **Click:** Login
+- **Expected:** Admin dashboard loads
+
+## 🧪 VERIFY WORKING
+
+**Browser Console (F12):**
+- ✅ No "NetworkError"
+- ✅ No CORS errors
+- ✅ No 404 errors
+
+**Network Tab (F12):**
+- POST /api/auth/login → 200 OK
+- GET /api/menu → 200 OK
+
+**LocalStorage (F12):**
+- ✅ accessToken exists
+- ✅ refreshToken exists
+- ✅ user object exists
+
+## 🔑 KEY INFO
+
+| What | Where |
+|------|-------|
+| Backend | 127.0.0.1:5000 |
+| Frontend | 127.0.0.1:5500 |
+| Menu Items | 10 pre-loaded |
+| Database | am2pm (root/root) |
+
+## ⚠️ QUICK FIXES
+
+**NetworkError?**
+→ Backend not running or CORS issue
+→ Run: `npm run dev` in backend folder
+
+**404 /api/menu?**
+→ Routes not connected
+→ Check server.js has `app.use('/api/menu', ...)`
+
+**Login fails?**
+→ Wrong credentials or DB issue
+→ Use: niluextra / Nilay@2005 (exact)
+
+**Port already in use?**
+→ Find what's using it: `netstat -ano | findstr :5000`
+→ Kill it: `taskkill /PID <number> /F`
+
+## 📚 FULL DOCS
+
+- **COMPLETE-FIX-EXPLANATION.md** - Full explanation
+- **TEST-GUIDE.md** - Detailed testing steps
+- **FIX-SUMMARY.md** - Technical summary
+
+---
+
+**TL;DR:** Start backend, open frontend with Live Server, login with niluextra/Nilay@2005, done! 🎉

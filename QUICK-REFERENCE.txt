@@ -1,0 +1,118 @@
+# 🍕 Am2Pm QUICK START CARD
+
+## ⚡ 5-MINUTE SETUP
+
+### Terminal 1: Start Database
+```bash
+net start MySQL80
+```
+
+### Terminal 2: Start Backend
+```bash
+cd D:\Am2Pm\backend
+npm run dev
+```
+✅ Look for: "✅ Server is running on port 5000"
+
+### Terminal 3: Start Frontend
+```bash
+# Option A (EASIEST):
+Right-click frontend/login.html → Open with Live Server
+
+# Option B:
+cd D:\Am2Pm\frontend
+python -m http.server 3000
+
+# Option C:
+cd D:\Am2Pm\frontend
+npx serve
+```
+
+### Browser
+Open: **`http://localhost:3000/login.html`**
+
+---
+
+## 🔐 LOGIN CREDENTIALS
+
+**Admin:**
+- Username: `niluextra`
+- Password: `Nilay@2005`
+
+**Customer:**
+- Register new account on login page
+
+---
+
+## ✅ VERIFY WORKING
+
+| Check | URL | Result |
+|-------|-----|--------|
+| Backend Health | http://localhost:5000/api/health | JSON response |
+| Menu Items | http://localhost:5000/api/menu | 10 items |
+| Frontend | http://localhost:3000/login.html | Login page |
+
+---
+
+## 📊 ARCHITECTURE
+
+```
+Frontend (3000)
+     ↓ HTTP (CORS)
+Backend (5000)
+     ↓ SQL
+MySQL (3306)
+```
+
+---
+
+## 🎯 KEY POINTS
+
+1. **Frontend MUST be on HTTP** (not file://)
+   - Use Live Server, Python server, or npx serve
+
+2. **Backend on port 5000** 
+   - CORS enabled for all localhost ports
+
+3. **MySQL credentials**
+   - User: root / Password: root
+
+4. **Default admin**
+   - niluextra / Nilay@2005
+
+5. **API Base URL**
+   - Already configured: `http://localhost:5000/api`
+
+---
+
+## ⚠️ COMMON MISTAKES
+
+| Mistake | Solution |
+|---------|----------|
+| Double-clicking login.html | Use Live Server instead |
+| Backend not running | Run `npm run dev` in backend/ |
+| MySQL not running | Run `net start MySQL80` |
+| NetworkError on login | Check frontend is on HTTP (not file://) |
+| Port 5000 in use | Kill other Node processes |
+
+---
+
+## 📞 HELP
+
+- Setup Issues? → Read `00-START-HERE.md`
+- NetworkError? → Read `NETWORKEERROR-FIX.md`  
+- What was fixed? → Read `FIXES-APPLIED.md`
+- Need details? → Read `VERIFICATION-REPORT.md`
+
+---
+
+## ✨ STATUS
+
+- ✅ Backend: Production Ready
+- ✅ Frontend: Production Ready
+- ✅ Database: Configured & Seeded
+- ✅ Authentication: Working
+- ✅ Menu System: Working
+- ✅ Admin Dashboard: Working
+
+**🚀 READY TO GO!**

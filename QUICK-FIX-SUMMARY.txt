@@ -1,0 +1,74 @@
+# Quick Reference - What Was Fixed
+
+## 🔧 3 Main Fixes
+
+### FIX #1: Backend CORS ✅
+```
+BEFORE: app.use(cors({ origin: 'http://localhost:3000' }))
+AFTER:  app.use(cors({ origin: [...multiple ports...] }))
+```
+**Why:** Frontend might be on port 5500 or 8000, not 3000
+
+---
+
+### FIX #2: Database Configuration ✅
+```
+BEFORE: CREATE DATABASE am2pm_fooddelivery
+AFTER:  CREATE DATABASE am2pm
+
+BEFORE: DB_NAME=am2pm_fooddelivery (in .env)
+AFTER:  DB_NAME=am2pm
+```
+**Why:** Names must match between schema and .env
+
+---
+
+### FIX #3: Sample Menu Data ✅
+```
+BEFORE: menu_items table is EMPTY
+AFTER:  10 food items inserted (via seed-menu.sql)
+```
+**Why:** API needs data to return
+
+---
+
+## 📁 5-Minute Setup
+
+```bash
+1. mysql -u root -p
+   password: root
+   
+2. source d:\Am2Pm\database\schema.sql
+3. source d:\Am2Pm\database\seed-menu.sql
+4. exit
+
+5. cd d:\Am2Pm\backend && npm run dev
+
+6. (New terminal) cd d:\Am2Pm\frontend
+   python -m http.server 3000
+
+7. Open: http://localhost:3000/login.html
+
+8. Login: niluextra / Nilay@2005
+```
+
+---
+
+## ✅ VERIFICATION BEFORE & AFTER
+
+| Issue | Before | After |
+|-------|--------|-------|
+| CORS Error | ❌ NetworkError | ✅ Works |
+| Database | ❌ Wrong name | ✅ am2pm |
+| Credentials | ❌ Placeholder | ✅ root:root |
+| Menu Items | ❌ Empty | ✅ 10 items |
+| API Calls | ✅ Correct URLs | ✅ Still correct |
+| Login | ❌ Can't connect | ✅ Works |
+| Frontend | ❌ Shows error | ✅ Displays menu |
+
+---
+
+## 🎯 Status: ALL FIXED ✅
+
+Your system now works like a real food delivery app!
+
